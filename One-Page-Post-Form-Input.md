@@ -110,7 +110,7 @@ textArea 輸入
 </details>
 <details>
 <summary>組合物件</summary>
-輸入層與toggle按鈕綁定（基於toggle_button_group-->toggle_button-->reducer(TOGGLE_STATIS_DATA)組合而成)
+輸入層與toggle按鈕綁定（基於toggle_button_group、toggle_button原子物件以及redux-store【action：TOGGLE_STATIS_DATA】組合而成)
 <pre>
 
 </pre>
