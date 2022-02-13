@@ -9,9 +9,9 @@
   pageMap:{
     //此層級為分頁（subPage）並且key需從 1 開始（key >= 0）
     1:{
-      //此層級為區域分區key可從0開始
+      //此層級為組合物件層key可從0開始
       0:{
-        //此層級為物件層下方物件欄見各種物件
+        //此層級為原子物件層下方物件欄見各種物件
       },
       .
       .
@@ -45,8 +45,6 @@
 | style                  | 輸入樣式（CSS 格式）                 |
 | customHandleChange     | 將(state,index,value)傳入此函數處理  |
 | mapToCustomizeFunction | 將(state,instance)傳入此函數處理     |
-|                        |                                      |
-|                        |                                      |
 
 <details>
 <summary>原子物件</summary>
@@ -109,15 +107,13 @@ textArea 輸入
     * customHandleChange:()=>{}
 }
 </pre>
-
-Toggle 按鈕(必須搭配ToggleButtonGroup否則無法作用也就是type必須是toggle_button_group)
-<pre>
-</pre>
 </details>
-</details>
+<details>
 <summary>組合物件</summary>
+輸入層與toggle按鈕綁定（基於toggle_button_group-->toggle_button-->reducer(TOGGLE_STATIS_DATA)組合而成)
+<pre>
 
-<pre></pre>
+</pre>
 </details>
 </details>
       
