@@ -28,6 +28,7 @@
 
 <details>
 <summary>物件</summary>
+<h2>灰色原子物件與組合物件處於灰色地帶</h2>
 <h3>名稱對照表</h3>
 
 | 變數                   | 注解                                 |
@@ -44,12 +45,18 @@
 | display                | 是否顯示標簽                         |
 | style                  | 輸入樣式（CSS 格式）                 |
 | customHandleChange     | 將(state,index,value)傳入此函數處理  |
-| mapToCustomizeFunction | 將(state,instance)傳入此函數處理     |
+| customHandleClick      | 將(state,instance)傳入此函數處理     |
+| customAnyValueRemark   | type為string此值將取wording的值作為toggleButton有值時的顯示   |
+| handleClick            | 按鈕被點擊時的動作同customHandleClick格式一致 |
+| selectedStatistic      | 選擇了多少筆資料 |
+| alertWord              | 出現在是否有任何已選選項之提示 |
+| instance               | 產生物件並且為原子物件 |
 
 <details>
 <summary>原子物件</summary>
 <h4> 類型(type)務必相對應！否則一律以input(預設值)顯示</h4>
 <h4> * 代表可不輸入 ， # 為預設值</h4>
+<h4>結構同樣不可變！</h4>
 
 標籤
 <pre>
@@ -60,6 +67,22 @@
   * align: '', # center
   * size: '',  # 15px
   * display:'' # flex
+}
+</pre>
+
+輸入
+<pre>
+{
+  value: "",
+  elementAttrs: {
+    type: "", // normally is number 
+    min: 0, // minimun value
+    max: 100, // maximum value
+  },
+  keyName: "",
+  type: "input",
+  wording: "",
+  * customAnyValueRemark: ()=>{}
 }
 </pre>
 
@@ -109,10 +132,56 @@ textArea 輸入
 </pre>
 </details>
 <details>
+<summary>灰色原子物件</summary>
+
+toggle 按鈕
+<pre>
+{
+  title:"",
+  * value: boolean, // 當此值不存在是將會變作普通按鈕，存在即是是否已被點擊
+  * handleClick: ()=>{}, // 此函式必需存在，如不存在組合物件見
+  * instance : {},  // 如此按鈕為生成物件使用需傳入此參數以讓handleClick獲取
+  type: 'toggle_button'
+}
+</pre>
+
+toggleArr 按鈕
+<pre>
+{
+  value: { 
+      // key>= 0 組合物件有所不同
+    0: {
+        title:"",
+        * value: boolean, // 當此值不存在是將會變作普通按鈕，存在即是是否已被點擊
+        * handleClick: ()=>{}, // 此函式必需存在，如不存在組合物件見
+        * instance : {}  // 如此按鈕為生成物件使用需傳入此參數以讓handleClick獲取
+    },
+    .
+    .
+    .
+  type: "toggle_button_group"
+}
+</pre>
+</details>
+<details>
 <summary>組合物件</summary>
 輸入層與toggle按鈕綁定（基於toggle_button_group、toggle_button原子物件以及redux-store【action：TOGGLE_STATIS_DATA】組合而成)
 <pre>
-
+{
+  // 其他類型物件不可為數字，否則有幾率發生錯誤
+  selectedStatistic: 0,
+  0: {
+    //此為toggleArr 按鈕，不同之處為value中起始key必須 >=1
+    //當無handleClick時必須擁有instance 同時默認產生位置為上一層級
+  },
+  //默認產生位置
+  alertWord: { 
+    value: '',
+    type: 'label',
+    color: '',
+    align: '',
+  },
+}
 </pre>
 </details>
 </details>
